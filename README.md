@@ -1,8 +1,8 @@
-# ClearScore
+# Template
 
 An Android application that makes request to a single endpoint, grabbing information regarding a
 users credit score and displaying that on the screen.
-Made for a technical interview at ClearScore.
+Made for a technical interview at Template.
 
 ## Dependencies and Libraries
 

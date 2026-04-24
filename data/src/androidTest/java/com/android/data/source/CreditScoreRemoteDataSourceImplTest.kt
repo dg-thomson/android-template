@@ -9,7 +9,7 @@ import com.android.data.model.CreditReportInfoJson
 import com.android.data.model.CreditScoreJson
 import com.android.data.source.creditScore.CreditScoreRemoteDataSourceImpl
 import com.android.di.buildRetrofitInstance
-import com.clearscore.common_kotlin.TestCoroutineRule
+import com.template.common_kotlin.TestCoroutineRule
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest

@@ -19,7 +19,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ClearScore"
+rootProject.name = "Template"
 include(":app")
 include(":data")
 include(":domain")

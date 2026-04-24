@@ -7,7 +7,7 @@ import com.android.data.model.CreditScoreJson
 import com.android.data.source.creditScore.CreditScoreRemoteDataSource
 import com.android.domain.model.CreditScore
 import com.android.domain.repository.RepositoryResult
-import com.clearscore.common_kotlin.TestCoroutineRule
+import com.template.common_kotlin.TestCoroutineRule
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk

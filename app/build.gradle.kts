@@ -9,11 +9,11 @@ kotlin {
 }
 
 android {
-    namespace = "com.android.clearscore"
+    namespace = "com.android.template"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.android.clearscore"
+        applicationId = "com.android.template"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
