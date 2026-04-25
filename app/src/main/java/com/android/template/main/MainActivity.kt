@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
                     Surface(modifier = Modifier.padding(innerPadding)) {
                         CreditScoreScreen(
                             uiState = uiState.value,
-                            handleUiEvent = creditScoreViewModel::handleUiEvent
+                            handleUiEvent = creditScoreViewModel::handleUiEvent,
                         )
                     }
                 }

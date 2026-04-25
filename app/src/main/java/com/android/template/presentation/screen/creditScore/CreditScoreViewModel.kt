@@ -1,10 +1,10 @@
 package com.android.template.presentation.screen.creditScore
 
 import androidx.lifecycle.viewModelScope
-import com.android.template.common.BaseViewModel
 import com.android.domain.model.CreditScore
 import com.android.domain.repository.CreditScoreRepository
 import com.android.domain.repository.RepositoryResult
+import com.android.template.common.BaseViewModel
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
@@ -20,8 +20,10 @@ class CreditScoreViewModel(
 
     fun handleUiEvent(event: CreditScoreUiEvent) {
         when (event) {
-            is CreditScoreUiEvent.Refresh -> viewModelScope.launch {
-                creditScoreRepository.getCreditScore()
+            is CreditScoreUiEvent.Refresh -> {
+                viewModelScope.launch {
+                    creditScoreRepository.getCreditScore()
+                }
             }
         }
     }
@@ -29,14 +31,22 @@ class CreditScoreViewModel(
     private suspend fun startCreditScoreListener() {
         creditScoreRepository.creditScore.collectLatest { creditScore ->
             when (creditScore) {
-                is RepositoryResult.Loading -> setState { copy(loading = true) }
-                is RepositoryResult.Error -> setState { copy(loading = false, error = true) }
-                is RepositoryResult.Success -> setState {
-                    copy(
-                        creditScore = creditScore.data,
-                        error = false,
-                        loading = false
-                    )
+                is RepositoryResult.Loading -> {
+                    setState { copy(loading = true) }
+                }
+
+                is RepositoryResult.Error -> {
+                    setState { copy(loading = false, error = true) }
+                }
+
+                is RepositoryResult.Success -> {
+                    setState {
+                        copy(
+                            creditScore = creditScore.data,
+                            error = false,
+                            loading = false,
+                        )
+                    }
                 }
             }
         }

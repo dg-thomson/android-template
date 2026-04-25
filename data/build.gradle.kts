@@ -10,11 +10,10 @@ kotlin {
 
 android {
     namespace = "com.android.data"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 26
-        targetSdk = 35
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -30,15 +29,17 @@ android {
         }
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
     packaging {
         resources {
             excludes.add("META-INF/LICENSE.md")
             excludes.add("META-INF/LICENSE-notice.md")
         }
+    }
+    lint {
+        targetSdk = 36
+    }
+    testOptions {
+        targetSdk = 36
     }
 }
 
@@ -48,17 +49,16 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.napier)
     implementation(libs.moshi)
-    implementation(libs.moshi.kotlin)
     implementation(libs.converter.moshi)
+    ksp(libs.moshi.kotlin.codegen)
     implementation(project(":domain"))
-    implementation(project(":common_kotlin"))
 
     testImplementation(libs.junit)
     testImplementation(libs.mockk)
     testImplementation(libs.strikt.core)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
-    testImplementation(project(":common_kotlin"))
+    testImplementation(testFixtures(project(":common_kotlin")))
 
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.mockk)
@@ -69,4 +69,5 @@ dependencies {
     androidTestImplementation(libs.mockwebserver)
     androidTestImplementation(libs.androidx.rules)
     androidTestImplementation(libs.strikt.core)
+    androidTestImplementation(testFixtures(project(":common_kotlin")))
 }

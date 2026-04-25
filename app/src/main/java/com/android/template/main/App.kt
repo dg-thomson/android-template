@@ -1,9 +1,9 @@
 package com.android.template.main
 
 import android.app.Application
-import com.android.template.di.appModule
 import com.android.di.dataModule
 import com.android.di.domainModule
+import com.android.template.di.appModule
 import io.github.aakira.napier.DebugAntilog
 import io.github.aakira.napier.Napier
 import org.koin.android.ext.koin.androidContext

@@ -63,7 +63,7 @@ class ApiCallHandlerTest {
         }
     }
 
-    @Test(expected = IOException::class)
+    @Test
     fun `safeApiCall SHOULD return IOError WHEN api throws IOException`() {
         runTest {
             every { connectivityChecker.checkConnectivity() } returns true
@@ -75,7 +75,7 @@ class ApiCallHandlerTest {
         }
     }
 
-    @Test(expected = HttpException::class)
+    @Test
     fun `safeApiCall SHOULD return HttpError WHEN api throws HttpException`() {
         runTest {
             every { connectivityChecker.checkConnectivity() } returns true

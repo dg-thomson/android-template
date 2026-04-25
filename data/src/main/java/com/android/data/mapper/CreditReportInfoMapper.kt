@@ -7,11 +7,10 @@ import com.android.domain.model.CreditReportInfo
  * Mapper class used to transform [CreditReportInfoJson] into [CreditReportInfo].
  */
 class CreditReportInfoMapper {
-    fun toDomain(creditReportInfoJson: CreditReportInfoJson): CreditReportInfo {
-        return CreditReportInfo(
+    fun toDomain(creditReportInfoJson: CreditReportInfoJson): CreditReportInfo =
+        CreditReportInfo(
             score = creditReportInfoJson.score,
             maxScoreValue = creditReportInfoJson.maxScoreValue,
-            minScoreValue = creditReportInfoJson.minScoreValue
+            minScoreValue = creditReportInfoJson.minScoreValue,
         )
-    }
 }

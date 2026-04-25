@@ -12,7 +12,6 @@ import com.android.data.source.creditScore.CreditScoreRemoteDataSource
 import com.android.data.source.creditScore.CreditScoreRemoteDataSourceImpl
 import com.android.domain.repository.CreditScoreRepository
 import com.squareup.moshi.Moshi
-import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import okhttp3.OkHttpClient
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
@@ -72,6 +71,4 @@ fun buildOkHttpClient(): OkHttpClient {
         .build()
 }
 
-fun buildMoshi(): Moshi = Moshi.Builder()
-    .addLast(KotlinJsonAdapterFactory())
-    .build()
+fun buildMoshi(): Moshi = Moshi.Builder().build()

@@ -11,9 +11,8 @@ import com.android.domain.model.CreditScore
 class CreditScoreMapper(
     private val creditReportInfoMapper: CreditReportInfoMapper,
 ) {
-    fun toDomain(creditScoreJson: CreditScoreJson): CreditScore {
-        return CreditScore(
-            creditReportInfo = creditReportInfoMapper.toDomain(creditScoreJson.creditReportInfo)
+    fun toDomain(creditScoreJson: CreditScoreJson): CreditScore =
+        CreditScore(
+            creditReportInfo = creditReportInfoMapper.toDomain(creditScoreJson.creditReportInfo),
         )
-    }
 }

@@ -23,9 +23,7 @@ import org.junit.Test
 import strikt.api.expectThat
 import strikt.assertions.isA
 import strikt.assertions.isEqualTo
-import java.io.EOFException
 import java.net.HttpURLConnection
-import java.net.SocketTimeoutException
 
 class CreditScoreRemoteDataSourceImplTest {
     @get:Rule
@@ -98,8 +96,8 @@ class CreditScoreRemoteDataSourceImplTest {
         }
     }
 
-    @Test(expected = EOFException::class)
-    fun getCreditScore_SHOULD_return_IOError_WHEN_API_call_is_bad_request() {
+    @Test
+    fun getCreditScore_SHOULD_return_IOError_WHEN_response_body_is_empty() {
         runTest {
             every { connectivityChecker.checkConnectivity() } returns true
             val mockResponse = MockResponse()
@@ -113,14 +111,14 @@ class CreditScoreRemoteDataSourceImplTest {
         }
     }
 
-    @Test(expected = SocketTimeoutException::class)
-    fun getCreditScore_SHOULD_return_HttpError_WHEN_API_call_is_timed_out() {
+    @Test
+    fun getCreditScore_SHOULD_return_IOError_WHEN_API_call_times_out() {
         runTest {
             every { connectivityChecker.checkConnectivity() } returns true
 
             val result = creditScoreRemoteDataSource.getCreditScore()
 
-            expectThat(result).isA<ApiResult.ApiError.HttpError>()
+            expectThat(result).isA<ApiResult.ApiError.IOError>()
         }
     }
 

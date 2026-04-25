@@ -24,7 +24,7 @@ class CreditScoreRepositoryImpl(
         apiCallToRepositoryResult(
             apiCall = { creditScoreRemoteDataSource.getCreditScore() },
             mapper = { creditScoreMapper.toDomain(it) },
-            dispatcher = dispatcher
+            dispatcher = dispatcher,
         ).collect { result -> _creditScore.emit(result) }
     }
 }

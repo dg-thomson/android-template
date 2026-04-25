@@ -9,6 +9,5 @@ class CreditScoreRemoteDataSourceImpl(
     private val creditScoreApi: CreditScoreApi,
     private val apiCallHandler: ApiCallHandler,
 ) : CreditScoreRemoteDataSource {
-    override suspend fun getCreditScore(): ApiResult<CreditScoreJson> =
-        apiCallHandler.safeApiCall { creditScoreApi.getCreditScore() }
+    override suspend fun getCreditScore(): ApiResult<CreditScoreJson> = apiCallHandler.safeApiCall { creditScoreApi.getCreditScore() }
 }

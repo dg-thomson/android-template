@@ -10,12 +10,12 @@ kotlin {
 
 android {
     namespace = "com.android.template"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.android.template"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -27,16 +27,13 @@ android {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "proguard-rules.pro",
             )
         }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-    kotlinOptions {
-        jvmTarget = "17"
     }
     buildFeatures {
         compose = true
@@ -58,6 +55,7 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
+    implementation(libs.androidx.material.icons.core)
     implementation(libs.koin.android)
     implementation(libs.napier)
     implementation(project(":data")) // Is there a way to avoid this with Koin?
@@ -67,7 +65,7 @@ dependencies {
     testImplementation(libs.mockk.android)
     testImplementation(libs.strikt.core)
     testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(project(":common_kotlin"))
+    testImplementation(testFixtures(project(":common_kotlin")))
 
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.mockk)

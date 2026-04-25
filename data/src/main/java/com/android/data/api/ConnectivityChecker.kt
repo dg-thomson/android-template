@@ -3,7 +3,6 @@ package com.android.data.api
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 
-
 class ConnectivityChecker(
     private val connectivityManager: ConnectivityManager,
 ) {
