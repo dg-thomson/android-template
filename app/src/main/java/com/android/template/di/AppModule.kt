@@ -1,10 +1,14 @@
 package com.android.template.di
 
+import com.android.template.navigation.DefaultNavigator
+import com.android.template.navigation.NavBarViewModel
+import com.android.template.navigation.Navigator
 import com.android.template.presentation.screen.creditScore.CreditScoreViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val appModule = module {
-    // Viewmodel
+    single<Navigator> { DefaultNavigator() }
+    viewModel { NavBarViewModel(navigator = get()) }
     viewModel { CreditScoreViewModel(creditScoreRepository = get()) }
 }

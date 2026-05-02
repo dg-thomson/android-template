@@ -16,8 +16,7 @@ class CreditScoreRepositoryImpl(
     private val creditScoreMapper: CreditScoreMapper,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : CreditScoreRepository {
-    private val _creditScore =
-        MutableStateFlow<RepositoryResult<CreditScore>>(RepositoryResult.Loading())
+    private val _creditScore = MutableStateFlow<RepositoryResult<CreditScore>>(RepositoryResult.Loading())
     override val creditScore: StateFlow<RepositoryResult<CreditScore>> = _creditScore.asStateFlow()
 
     override suspend fun getCreditScore() {
@@ -25,6 +24,8 @@ class CreditScoreRepositoryImpl(
             apiCall = { creditScoreRemoteDataSource.getCreditScore() },
             mapper = { creditScoreMapper.toDomain(it) },
             dispatcher = dispatcher,
-        ).collect { result -> _creditScore.emit(result) }
+        ).collect { result ->
+            _creditScore.value = result
+        }
     }
 }

@@ -16,4 +16,6 @@ abstract class BaseViewModel<T>(
     val uiState: StateFlow<T> = _uiState.asStateFlow()
 
     fun setState(value: T.() -> T) = _uiState.update { value(it) }
+
+    abstract fun start()
 }

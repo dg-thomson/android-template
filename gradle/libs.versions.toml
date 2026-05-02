@@ -23,6 +23,8 @@ striktCore = "0.35.1"
 turbine = "1.2.1"
 rules = "1.7.0"
 compose = "1.11.0"
+navigationCompose = "2.9.0"
+composeNavigation = "1.6.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -58,6 +60,10 @@ turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 androidx-rules = { group = "androidx.test", name = "rules", version.ref = "rules" }
 ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4", version.ref = "compose" }
 ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest", version.ref = "compose" }
+androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose",     version.ref = "navigationCompose" }
+koin-compose               = { group = "io.insert-koin",      name = "koin-compose",           version.ref = "koin" }
+koin-compose-viewmodel     = { group = "io.insert-koin",      name = "koin-compose-viewmodel", version.ref = "koin" }
+androidx-compose-navigation = { group = "androidx.wear.compose", name = "compose-navigation", version.ref = "composeNavigation" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -67,5 +73,6 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 android-library = { id = "com.android.library", version.ref = "agp" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 
 

@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
@@ -57,9 +58,13 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.androidx.material.icons.core)
     implementation(libs.koin.android)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.koin.compose)
+    implementation(libs.koin.compose.viewmodel)
     implementation(libs.napier)
     implementation(project(":data")) // Is there a way to avoid this with Koin?
     implementation(project(":domain"))
+    implementation(libs.androidx.compose.navigation)
 
     testImplementation(libs.junit)
     testImplementation(libs.mockk.android)

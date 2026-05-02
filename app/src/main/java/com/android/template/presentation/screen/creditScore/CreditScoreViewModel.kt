@@ -5,32 +5,27 @@ import com.android.domain.model.CreditScore
 import com.android.domain.repository.CreditScoreRepository
 import com.android.domain.repository.RepositoryResult
 import com.android.template.common.BaseViewModel
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 class CreditScoreViewModel(
     private val creditScoreRepository: CreditScoreRepository,
 ) : BaseViewModel<CreditScoreViewModelState>(CreditScoreViewModelState()) {
     init {
-        viewModelScope.launch {
-            creditScoreRepository.getCreditScore()
-            startCreditScoreListener()
-        }
+        start() // temporary
     }
 
-    fun handleUiEvent(event: CreditScoreUiEvent) {
-        when (event) {
-            is CreditScoreUiEvent.Refresh -> {
-                viewModelScope.launch {
-                    creditScoreRepository.getCreditScore()
-                }
-            }
-        }
+    override fun start() {
+        viewModelScope.launch { refreshCreditScore() }
+        viewModelScope.launch { startCreditScoreListener() }
+    }
+
+    private suspend fun refreshCreditScore() {
+        creditScoreRepository.getCreditScore()
     }
 
     private suspend fun startCreditScoreListener() {
-        creditScoreRepository.creditScore.collectLatest { creditScore ->
-            when (creditScore) {
+        creditScoreRepository.creditScore.collect { result ->
+            when (result) {
                 is RepositoryResult.Loading -> {
                     setState { copy(loading = true) }
                 }
@@ -42,12 +37,20 @@ class CreditScoreViewModel(
                 is RepositoryResult.Success -> {
                     setState {
                         copy(
-                            creditScore = creditScore.data,
+                            creditScore = result.data,
                             error = false,
                             loading = false,
                         )
                     }
                 }
+            }
+        }
+    }
+
+    fun handleUiEvent(event: CreditScoreUiEvent) {
+        when (event) {
+            is CreditScoreUiEvent.Refresh -> {
+                viewModelScope.launch { refreshCreditScore() }
             }
         }
     }

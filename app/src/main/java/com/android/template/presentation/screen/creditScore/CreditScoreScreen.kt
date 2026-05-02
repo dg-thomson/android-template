@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Icon
@@ -39,7 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import com.android.template.R
-import com.android.template.presentation.common.ScreenLoading
+import com.android.template.presentation.screen.creditScore.components.ScreenLoading
 import com.android.template.ui.theme.TemplateTheme
 import com.android.template.ui.theme.creditScoreInset
 import com.android.template.ui.theme.creditScoreSize

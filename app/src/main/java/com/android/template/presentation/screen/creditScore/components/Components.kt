@@ -1,4 +1,4 @@
-package com.android.template.presentation.common
+package com.android.template.presentation.screen.creditScore.components
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
@@ -12,9 +12,10 @@ import com.android.template.R
 @Composable
 fun ScreenLoading(modifier: Modifier = Modifier) {
     CircularProgressIndicator(
-        modifier = modifier
-            .fillMaxSize()
-            .testTag(stringResource(R.string.loadingindicator))
+        modifier =
+            modifier
+                .fillMaxSize()
+                .testTag(stringResource(R.string.loadingindicator)),
     )
 }
 
