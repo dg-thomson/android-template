@@ -14,6 +14,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import com.android.template.presentation.common.NavBar
 import com.android.template.presentation.screen.creditScore.CreditScoreScreenRoute
+import com.android.template.presentation.screen.dndSpell.DndSpellScreenRoute
 import kotlinx.serialization.Serializable
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -24,6 +25,9 @@ import org.koin.compose.viewmodel.koinViewModel
 sealed interface Destination {
     @Serializable
     data object CreditScore : Destination
+
+    @Serializable
+    data object DndSpell : Destination
 
     @Serializable
     data object Settings : Destination
@@ -40,6 +44,7 @@ interface ScreenRoute {
 private val screenRoutes: List<ScreenRoute> =
     listOf(
         CreditScoreScreenRoute,
+        DndSpellScreenRoute,
     )
 
 // ---------------------------------------------------------------------------

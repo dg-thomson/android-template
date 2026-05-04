@@ -6,4 +6,16 @@
     <string name="creditscoreindicator">CreditScoreIndicator</string>
     <string name="error_credit_score">An error occurred, please try again</string>
     <string name="refresh_cd">Refresh</string>
+    <string name="error_dnd_spell">An error occurred, please try again</string>
+    <string name="error_dnd_spell_rate_limit">Too many requests — please wait a moment and try again</string>
+    <string name="random_spell">Random Spell</string>
+    <string name="spell_level_cantrip">Cantrip</string>
+    <string name="spell_level">Level %1$d</string>
+    <string name="spell_casting_time">Casting Time</string>
+    <string name="spell_range">Range</string>
+    <string name="spell_duration">Duration</string>
+    <string name="spell_concentration">Concentration</string>
+    <string name="spell_classes">Classes</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
 </resources>

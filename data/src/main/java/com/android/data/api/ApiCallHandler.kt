@@ -25,7 +25,7 @@ class ApiCallHandler(
                 } ?: ApiResult.ApiError.EmptyResponse
             } else {
                 Napier.e("API Error: ${response.code()}")
-                ApiResult.ApiError.ResponseError(response.message())
+                ApiResult.ApiError.HttpError(response.code(), response.message())
             }
         } catch (e: CancellationException) {
             Napier.e(e.message.toString(), e)

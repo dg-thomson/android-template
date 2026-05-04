@@ -47,7 +47,7 @@ fun <ApiData, DomainData> apiCallToRepositoryResult(
 
             is ApiResult.ApiError.HttpError -> {
                 Napier.w("HTTP Error ${apiResult.code}: ${apiResult.message}")
-                emit(RepositoryResult.Error(Throwable("HTTP Error ${apiResult.code}: ${apiResult.message}")))
+                emit(RepositoryResult.Error(Throwable("HTTP Error ${apiResult.code}: ${apiResult.message}"), httpCode = apiResult.code))
             }
         }
     }.flowOn(dispatcher)
