@@ -2,9 +2,7 @@ package com.android.template.navigation
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Star
 import androidx.compose.ui.graphics.vector.ImageVector
 import kotlin.reflect.KClass
 
@@ -25,13 +23,6 @@ object NavBarItems {
                 label = "Score",
                 destination = Destination.CreditScore,
                 route = Destination.CreditScore::class,
-            ),
-            NavBarItem(
-                selectedIcon = Icons.Filled.Star,
-                unselectedIcon = Icons.Outlined.Star,
-                label = "Spell",
-                destination = Destination.DndSpell,
-                route = Destination.DndSpell::class,
             ),
         )
 }
