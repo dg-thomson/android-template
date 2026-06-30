@@ -28,4 +28,8 @@ class CreditScoreRepositoryImpl(
             _creditScore.value = result
         }
     }
+
+    override suspend fun getFetchSpells() {
+        TODO("Not yet implemented")
+    }
 }

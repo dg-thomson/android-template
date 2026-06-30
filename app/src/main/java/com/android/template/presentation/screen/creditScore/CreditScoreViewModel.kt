@@ -4,11 +4,13 @@ import androidx.lifecycle.viewModelScope
 import com.android.domain.model.CreditScore
 import com.android.domain.repository.CreditScoreRepository
 import com.android.domain.repository.RepositoryResult
+import com.android.domain.repository.SpellRepository
 import com.android.template.common.BaseViewModel
 import kotlinx.coroutines.launch
 
 class CreditScoreViewModel(
     private val creditScoreRepository: CreditScoreRepository,
+    private val spellRepository: SpellRepository,
 ) : BaseViewModel<CreditScoreViewModelState>(CreditScoreViewModelState()) {
     init {
         start() // temporary
@@ -21,6 +23,7 @@ class CreditScoreViewModel(
 
     private suspend fun refreshCreditScore() {
         creditScoreRepository.getCreditScore()
+        spellRepository.getFetchSpells()
     }
 
     private suspend fun startCreditScoreListener() {
@@ -46,6 +49,7 @@ class CreditScoreViewModel(
             }
         }
     }
+
 
     fun handleUiEvent(event: CreditScoreUiEvent) {
         when (event) {

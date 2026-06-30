@@ -5,12 +5,18 @@ import com.android.data.api.ApiCallHandler
 import com.android.data.api.ConnectivityChecker
 import com.android.data.api.CreditScoreApi
 import com.android.data.api.CreditScoreApi.Companion.BASE_URL
+import com.android.data.api.SpellsApi
 import com.android.data.mapper.CreditReportInfoMapper
 import com.android.data.mapper.CreditScoreMapper
+import com.android.data.mapper.SpellsListMapper
 import com.android.data.repository.CreditScoreRepositoryImpl
+import com.android.data.repository.SpellsRepositoryImp
 import com.android.data.source.creditScore.CreditScoreRemoteDataSource
 import com.android.data.source.creditScore.CreditScoreRemoteDataSourceImpl
+import com.android.data.source.creditScore.SpellsListDataSource
+import com.android.data.source.creditScore.SpellsListDataSourceImp
 import com.android.domain.repository.CreditScoreRepository
+import com.android.domain.repository.SpellRepository
 import com.squareup.moshi.Moshi
 import okhttp3.OkHttpClient
 import org.koin.android.ext.koin.androidContext
@@ -23,6 +29,7 @@ val dataModule = module {
     // Api
     single<OkHttpClient> { buildOkHttpClient() }
     single<CreditScoreApi> { buildRetrofitInstance(client = get()) }
+    single<SpellsApi> { buildSpellRetrofitInstance(client = get()) }
     factory { ApiCallHandler(connectivityChecker = get()) }
     factory {
         ConnectivityChecker(
@@ -36,6 +43,8 @@ val dataModule = module {
     factory { CreditReportInfoMapper() }
     factory { CreditScoreMapper(creditReportInfoMapper = get()) }
 
+    factory { SpellsListMapper() }
+
     // Repository
     single<CreditScoreRepository> {
         CreditScoreRepositoryImpl(
@@ -44,10 +53,24 @@ val dataModule = module {
         )
     }
 
+    single<SpellRepository> {
+        SpellsRepositoryImp(
+            spellsListMapper = get(),
+            spellsListDataSource = get()
+        )
+    }
+
     // Data Source
     single<CreditScoreRemoteDataSource> {
         CreditScoreRemoteDataSourceImpl(
             creditScoreApi = get(),
+            apiCallHandler = get()
+        )
+    }
+
+    single<SpellsListDataSource> {
+        SpellsListDataSourceImp(
+            spellsApi = get(),
             apiCallHandler = get()
         )
     }
@@ -61,6 +84,16 @@ fun buildRetrofitInstance(client: OkHttpClient, baseUrl: String = BASE_URL): Cre
         .build()
         .create(CreditScoreApi::class.java)
 }
+
+fun buildSpellRetrofitInstance(client: OkHttpClient, baseUrl: String = SpellsApi.BASE_URL): SpellsApi {
+    return Retrofit.Builder()
+        .client(client)
+        .baseUrl(baseUrl)
+        .addConverterFactory(MoshiConverterFactory.create(buildMoshi()))
+        .build()
+        .create(SpellsApi::class.java)
+}
+
 
 fun buildOkHttpClient(): OkHttpClient {
     return OkHttpClient.Builder()

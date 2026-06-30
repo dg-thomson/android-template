@@ -10,5 +10,5 @@ import org.koin.dsl.module
 val appModule = module {
     single<Navigator> { DefaultNavigator() }
     viewModel { NavBarViewModel(navigator = get()) }
-    viewModel { CreditScoreViewModel(creditScoreRepository = get()) }
+    viewModel { CreditScoreViewModel(creditScoreRepository = get(), spellRepository = get()) }
 }
